@@ -1,0 +1,78 @@
+import React from 'react';
+import './App.css'; /* This line connects your styles! */
+import Typewriter from 'typewriter-effect';
+import { FaInstagram, FaLinkedin, FaGithub, FaArrowRight } from 'react-icons/fa';
+
+function App() {
+  return (
+    <div className="portfolio-container">
+      {/* Navigation */}
+      <nav className="navbar">
+        <h1 className="logo-text">Sai Chandu</h1>
+        <ul className="nav-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#education">Education</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#resume">Resume</a></li>
+        </ul>
+        <button className="contact-btn">Contact</button>
+      </nav>
+
+      {/* Hero Section */}
+      <header className="hero-section">
+        
+        {/* Floating Decorations */}
+        <div className="shape plus-shape">+</div>
+        <div className="shape squiggle-shape"></div>
+        <div className="shape circle-shape"></div>
+
+        {/* LEFT SIDE: Image */}
+        <div className="hero-image-container">
+          {/* Ensure 'my-photo.jpg' is in the public folder */}
+          <img src="/my-photo.jpg" alt="Sai Chandu" className="profile-img" />
+        </div>
+
+        {/* RIGHT SIDE: Text */}
+        <div className="hero-content">
+          <p className="greeting">Hi, I am <span className="name-highlight">Sai Chandu Adapa</span></p>
+          
+          <div className="main-heading">
+            {/* Static White Text */}
+            <h1 className="static-text">Professional</h1>
+            
+            {/* Animated Purple Text */}
+            <div className="animated-text">
+              <Typewriter
+                options={{
+                  strings: [
+                    'Frontend Developer', 
+                    'MERN Stack Developer',
+                    'UI/UX Designer'
+                  ],
+                  autoStart: true,
+                  loop: true,
+                  deleteSpeed: 50,
+                }}
+              />
+            </div>
+          </div>
+
+          <div className="hero-actions">
+            <button className="contact-me-btn">Contact Me</button>
+            <div className="social-links">
+              <FaInstagram className="icon" />
+              <FaLinkedin className="icon" />
+              <FaGithub className="icon" />
+              <div className="arrow-line">
+                 <FaArrowRight />
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+    </div>
+  );
+}
+
+export default App;
